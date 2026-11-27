@@ -1,24 +1,17 @@
 import { useState } from 'react'
 import {
-  FileText,
-  Combine,
-  Scissors,
-  Minimize2,
-  Image,
-  RotateCw,
-  Hash,
-  ShieldCheck,
-  Zap,
-  ArrowRight,
-  Menu,
-  X
+  FileText, Combine, Scissors, Minimize2,
+  Image, RotateCw, Hash, ShieldCheck,
+  Zap, ArrowRight, Menu, X
 } from 'lucide-react'
+import MergePDF from './MergePDF'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [currentTool, setCurrentTool] = useState('home')
 
   const tools = [
-    { name: 'Merge PDF', desc: 'Combine multiple PDF files into one.', icon: Combine, color: 'purple' },
+    { name: 'Merge PDF', desc: 'Combine multiple PDF files into one.', icon: Combine, color: 'purple', id: 'merge' },
     { name: 'Split PDF', desc: 'Extract pages from your PDF files.', icon: Scissors, color: 'blue' },
     { name: 'Compress PDF', desc: 'Reduce PDF file size easily.', icon: Minimize2, color: 'green' },
     { name: 'Image to PDF', desc: 'Convert your images into PDF files.', icon: Image, color: 'orange' },
@@ -26,18 +19,32 @@ function App() {
     { name: 'Add Page Numbers', desc: 'Number your PDF pages quickly.', icon: Hash, color: 'yellow' }
   ]
 
+  if (currentTool === 'merge') {
+    return (
+      <>
+        <button
+          onClick={() => setCurrentTool('home')}
+          style={{ margin: 20, padding: 10, cursor: 'pointer' }}
+        >
+          ← Back to Home
+        </button>
+        <MergePDF />
+      </>
+    )
+  }
+
   return (
     <div className="app">
       <header className="navbar">
-        <a className="logo" href="#">
+        <a className="logo" href="#" onClick={() => setCurrentTool('home')}>
           <span className="logo-icon"><FileText size={23} /></span>
           <span>PDF<span className="logo-accent">Kit</span></span>
         </a>
 
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          <a href="#tools">All Tools</a>
-          <a href="#about">About</a>
-          <a href="#footer">Contact</a>
+          <a href="#tools" onClick={() => setMenuOpen(false)}>All Tools</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#footer" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
 
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>
@@ -92,7 +99,10 @@ function App() {
                   </div>
                   <h3>{tool.name}</h3>
                   <p>{tool.desc}</p>
-                  <button className="tool-link" onClick={() => alert('Coming soon!')}>
+                  <button
+                    className="tool-link"
+                    onClick={() => tool.id === 'merge' && setCurrentTool('merge')}
+                  >
                     Open Tool <ArrowRight size={16} />
                   </button>
                 </article>
@@ -123,3 +133,4 @@ function App() {
 }
 
 export default App
+        
